@@ -29,8 +29,7 @@ This setting marks a package as a runnable entry point with a `main` function in
 ## Prerequisites
 
 - Install the MoonBit toolchain (`moon`, `moonc`, and `moonrun`).
-- Install `curl` for quick endpoint checks.
-- Install `hurl` only if you want to run `make api-test` or `make verify-all`.
+- Install `curl` (optional) to test endpoints from the terminal.
 
 ## Step 1: Create the Module Layout
 
@@ -54,10 +53,8 @@ Your final layout will match this tree:
 
 ```text
 fullstack_one_project
-├── Makefile
 ├── moon.mod
 ├── backend
-│   ├── api.hurl
 │   ├── index.html
 │   ├── main.mbt
 │   └── moon.pkg
@@ -169,56 +166,29 @@ Create `backend/main.mbt` to serve static files and validate incoming JSON reque
 :caption: backend/main.mbt
 ```
 
-## Step 5: Add a Makefile and Run the App
+## Step 5: Build and Run the App
 
-Create `Makefile` in the module root to wrap the common build, run, and check commands:
-
-```{literalinclude} /sources/fullstack-one-project/Makefile
-:language: makefile
-:caption: Makefile
-```
-
-Here is what the main targets do:
-
-- `build-frontend` compiles `frontend` for the `js` target into `_build/js/debug/build/frontend/frontend.js`.
-- `run-backend` starts the `native` HTTP server on `http://127.0.0.1:8080`.
-- `check` runs `moon check --deny-warn --target all`.
-- `test` runs `moon test --deny-warn --target all`.
-- `api-test` builds the frontend, starts the backend temporarily, and runs Hurl tests.
-- `verify` runs `check` and `test`.
-- `verify-all` runs `verify` and `api-test`.
-- `clean` removes `_build`.
-
-Build the frontend and start the server from the module root:
+Build the frontend JavaScript bundle from the module root:
 
 ```bash
-make build-frontend
-make run-backend
+moon build frontend --target js
 ```
 
+This command compiles `frontend` for the `js` target into `_build/js/debug/build/frontend/frontend.js`.
+
+Start the backend server in the same terminal:
+
+```bash
+moon run backend --target native
+```
+
+The backend listens on `http://127.0.0.1:8080`.
 Open `http://127.0.0.1:8080/` in your browser to test the form.
-Leave the server running if you want to run the `curl` checks in the next step.
+Leave the server running for the `curl` checks in the next step.
 
-## Step 6: Test the API
+## Step 6: Test the API with `curl`
 
-Hurl is a command-line tool that runs HTTP requests and checks responses from a plain-text file.
-You only need Hurl if you run `make api-test` or `make verify-all`.
-
-Create `backend/api.hurl` to define the automated HTTP checks:
-
-```{literalinclude} /sources/fullstack-one-project/backend/api.hurl
-:language: text
-:caption: backend/api.hurl
-```
-
-Run the Hurl test suite from the module root:
-
-```bash
-make api-test
-```
-
-If you do not have Hurl installed, start the server with `make run-backend`.
-Then run these `curl` commands in another terminal:
+With the backend running, open another terminal and run these `curl` commands:
 
 ```bash
 curl -i http://127.0.0.1:8080/
@@ -242,24 +212,13 @@ The endpoints return these results:
 - Invalid `POST /submit` returns `400 BadRequest` with `["ValidationError","ForbiddenHash"]`.
 - Malformed JSON returns `400 BadRequest` with `"InvalidJson"`.
 
-## Step 7: Verify Everything
+## Step 7: Verify All Targets
 
-Run all checks and tests for every target:
-
-```bash
-make verify
-```
-
-If Hurl is installed, run the full check including API tests:
+Run checks and tests for every target from the module root:
 
 ```bash
-make verify-all
+moon check --deny-warn --target all
+moon test --deny-warn --target all
 ```
-
-This runs:
-
-- `moon check --deny-warn --target all`
-- `moon test --deny-warn --target all`
-- `hurl --test backend/api.hurl`
 
 You now have one MoonBit module where `frontend/` and `backend/` share one validation contract.
