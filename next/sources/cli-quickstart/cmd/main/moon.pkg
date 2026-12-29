@@ -1,5 +1,5 @@
 import {
-  "moonbit-community/cli-quickstart-doc" @app,
+  "username/download_cli" @app,
   "moonbitlang/core/env",
 }
 

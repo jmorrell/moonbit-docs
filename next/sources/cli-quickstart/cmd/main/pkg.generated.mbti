@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "moonbit-community/cli-quickstart-doc/cmd/main"
+package "username/download_cli/cmd/main"
 
 // Values
 
@@ -10,4 +10,3 @@ package "moonbit-community/cli-quickstart-doc/cmd/main"
 // Type aliases
 
 // Traits
-
