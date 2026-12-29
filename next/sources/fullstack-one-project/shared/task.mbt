@@ -1,5 +1,4 @@
 ///|
-/// start shared-model
 #derive(Eq, ToJson, FromJson)
 pub(all) struct SubmitTitleRequest {
   title : String
@@ -83,4 +82,3 @@ pub impl Show for SubmitTitleResponse with output(self, logger) {
 
 ///|
 pub extend SubmitTitleResponse with Show::{to_string, output}
-/// end shared-model

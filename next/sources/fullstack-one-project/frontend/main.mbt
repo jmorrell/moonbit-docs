@@ -28,7 +28,6 @@ enum Msg {
 }
 
 ///|
-/// start frontend-main
 fn main {
   let app = @rabbita.elmish(
     model={ title: "", warning: None, server_message: None },
@@ -101,4 +100,3 @@ fn main {
   )
   app.mount("app")
 }
-/// end frontend-main

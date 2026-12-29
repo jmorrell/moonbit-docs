@@ -50,7 +50,6 @@ async fn send_file(
 }
 
 ///|
-/// start backend-main
 async fn main {
   @stdio.stdout.text.write("starting backend on http://127.0.0.1:8080\n")
   let server = @http.Server(@socket.Addr::parse("127.0.0.1:8080")) catch {
@@ -104,4 +103,3 @@ async fn main {
     }
   })
 }
-/// end backend-main
